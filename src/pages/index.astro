@@ -1,73 +1,56 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getCollection } from 'astro:content';
-
-const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 
 const stack = [
-  { layer: 'Front-end', items: 'TypeScript, React, Next.js, Vite, Tailwind CSS' },
-  { layer: 'Back-end', items: 'Supabase (Auth, Postgres, realtime), REST & WebSocket APIs, Node.js, middleware & OpenAPI contracts' },
-  { layer: 'AI & automation', items: 'AI-assisted development workflow, programmatic content generation, scheduled publishing systems, Dependabot automation across 20 repos' },
-  { layer: 'Testing / quality', items: 'Jest, Playwright, Vitest, Testing Library — 90%+ coverage on production work' },
-  { layer: 'Shipping', items: 'GitHub Actions, Vercel / Cloudflare Pages, pnpm' },
+  { layer: 'Languages', items: 'TypeScript, JavaScript, HTML5, CSS3, Python, SQL' },
+  { layer: 'Front-end', items: 'React, Vite, Tailwind CSS, Ant Design, Material UI, AG Grid, Storybook, OpenFin' },
+  { layer: 'Back-end & APIs', items: 'Node.js, Express.js, REST APIs, WebSockets, OpenAPI, middleware development' },
+  { layer: 'Testing, data & tools', items: 'Jest, Playwright, PostgreSQL, Git, GitHub Actions, ESLint' },
+  { layer: 'Infrastructure', items: 'Docker, Kubernetes, Helm' },
+  { layer: 'AI', items: 'Claude Code, GitHub Copilot, Claude; local LLM hosting via Ollama (Qwen)' },
 ];
 ---
 
 <Base
-  title="Kenn — Full-Stack, AI-Driven Developer in Tokyo"
-  description="Full-stack, AI-driven developer in Tokyo. Developer at Japannext; builder of Kanji Daily and the automation systems behind it."
+  title="Kenn Vun Gan — Full-Stack Developer in Tokyo"
+  description="Full-stack developer in Tokyo with 5+ years at Japannext building business-critical financial applications."
 >
   <section class="pb-20 pt-16 sm:pt-24">
     <p class="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-fog">
       <span class="h-1.5 w-1.5 rounded-full bg-accent"></span> Tokyo, Japan
     </p>
     <h1 class="mt-8 font-display text-5xl font-bold leading-[1.04] tracking-tight sm:text-7xl">
-      Full-stack,<br /><span class="text-gradient">AI-driven</span> developer.
+      <span class="text-gradient">Full-Stack</span><br />Developer.
     </h1>
     <p class="mt-7 max-w-xl text-lg leading-relaxed text-fog">
-      I'm Kenn, a developer at Japannext. I build web products end-to-end — React/TypeScript
-      front-ends, APIs and middleware, data — and automate them with AI-driven pipelines, like
-      Kanji Daily, which publishes a new video to YouTube and Instagram every day without
-      manual work.
+      I'm Kenn, a full-stack developer with 5+ years at Japannext building business-critical
+      financial applications. I specialise in React, TypeScript, front-end architecture and
+      middleware, real-time systems, OpenAPI schema-driven development and automated testing —
+      and I build with AI-assisted development and locally hosted LLMs via Ollama.
     </p>
     <div class="mt-10 flex flex-wrap gap-3">
-      <a href="#work" class="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-ink shadow-[0_8px_30px_rgba(232,179,75,0.25)] transition hover:brightness-110">View work</a>
+      <a href="#experience" class="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-ink shadow-[0_8px_30px_rgba(232,179,75,0.25)] transition hover:brightness-110">View work</a>
       <a href="#contact" class="rounded-full border border-line bg-panel px-6 py-3 text-sm font-semibold transition-colors hover:border-fog">Contact</a>
     </div>
   </section>
 
-  <section id="work" class="scroll-mt-24 border-t border-line-soft py-16">
-    <div class="flex items-end justify-between gap-6">
-      <div>
-        <h2 class="font-display text-3xl font-semibold tracking-tight">Featured work</h2>
-        <div class="rule mt-4 w-24"></div>
-      </div>
-      <span class="hidden text-sm text-faint sm:block">{work.length} case studies</span>
-    </div>
+  <section id="experience" class="scroll-mt-24 border-t border-line-soft py-16">
+    <h2 class="font-display text-3xl font-semibold tracking-tight">Experience</h2>
+    <div class="rule mt-4 w-24"></div>
     <div class="mt-10 grid gap-5">
-      {work.map((entry, i) => (
-        <a
-          href={`/work/${entry.id}`}
-          class="group relative overflow-hidden rounded-3xl border border-line bg-panel p-7 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:bg-panel-2 hover:shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:p-8"
-        >
-          <div class="flex flex-wrap items-baseline justify-between gap-3">
-            <span class="font-display text-sm font-semibold text-accent">{String(i + 1).padStart(2, '0')}</span>
-            <span class="text-xs font-medium uppercase tracking-[0.14em] text-faint">{entry.data.period}</span>
-          </div>
-          <h3 class="mt-4 font-display text-2xl font-semibold tracking-tight transition-colors group-hover:text-accent sm:text-[1.7rem]">
-            {entry.data.title}
-          </h3>
-          <p class="mt-3 max-w-2xl leading-relaxed text-fog">{entry.data.summary}</p>
-          <ul class="mt-6 flex flex-wrap gap-2">
-            {entry.data.tags.map((tag) => (
-              <li class="rounded-full border border-line bg-ink/60 px-3 py-1 text-xs text-fog">{tag}</li>
-            ))}
-          </ul>
-          <span class="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-            Read the case study <span aria-hidden="true">→</span>
-          </span>
-        </a>
-      ))}
+      <a href="/work/japannext" class="group relative overflow-hidden rounded-3xl border border-line bg-panel p-7 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:bg-panel-2 hover:shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:p-8">
+        <div class="flex flex-wrap items-baseline justify-between gap-3">
+          <span class="text-xs font-medium uppercase tracking-[0.14em] text-faint">Oct 2021 — Present · Tokyo, Japan</span>
+        </div>
+        <h3 class="mt-4 font-display text-2xl font-semibold tracking-tight transition-colors group-hover:text-accent sm:text-[1.7rem]">Full Stack Developer — Japannext Co., Ltd.</h3>
+        <p class="mt-3 max-w-2xl leading-relaxed text-fog">Business-critical financial applications used by ~30 external broker companies and a ~30-member operations team — front-end architecture, middleware, real-time systems, and automated testing.</p>
+        <span class="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100">Read more <span aria-hidden="true">→</span></span>
+      </a>
+      <div class="rounded-3xl border border-line bg-panel p-7 sm:p-8">
+        <span class="text-xs font-medium uppercase tracking-[0.14em] text-faint">Jun 2017 — Mar 2021 · Tokyo, Japan</span>
+        <h3 class="mt-4 font-display text-2xl font-semibold tracking-tight">Account Manager — Bespoke Inc.</h3>
+        <p class="mt-3 max-w-2xl leading-relaxed text-fog">Coordinated cross-functional teams across APAC and the United States to deliver chatbot projects. Analysed chatbot interaction data with AWS QuickSight and turned user feedback into chatbot improvements with engineering and design teams.</p>
+      </div>
     </div>
   </section>
 
@@ -75,12 +58,16 @@ const stack = [
     <h2 class="font-display text-3xl font-semibold tracking-tight">About</h2>
     <div class="rule mt-4 w-24"></div>
     <p class="mt-8 max-w-2xl text-lg leading-relaxed text-fog">
-      Full-stack developer based in Tokyo, working at Japannext Co., Ltd. I work across the
-      stack — interfaces, APIs, databases, deployment — and I use AI tooling and automation as
-      a core part of how I build, not an afterthought. Outside work I run Kanji Daily, a daily
-      Japanese-learning series produced and published by a pipeline I designed.
+      Full-stack developer with 5+ years at Japannext (Oct 2021 — present) building
+      business-critical financial applications. Experienced with AI-assisted development
+      (Claude Code, GitHub Copilot) and locally hosted LLMs via Ollama.
     </p>
-    {/* TODO(kenn): years of experience + Japannext start date go here when you want them public. */}
+    <div class="mt-10 max-w-2xl space-y-4 leading-relaxed text-fog">
+      <p><strong class="text-paper">Before Japannext:</strong> Account Manager at Bespoke Inc., Tokyo (Jun 2017 — Mar 2021) — coordinated cross-functional teams across APAC and the United States to deliver chatbot projects, and analysed chatbot interaction data with AWS QuickSight.</p>
+      <p><strong class="text-paper">Achievement:</strong> 2nd Runner-up, Tencent Cloud Hackathon (Sep 2025) — built a browser-based game in a small team (React, Vite) within the hackathon timeframe.</p>
+      <p><strong class="text-paper">Education:</strong> Le Wagon Tokyo, Web Development Course (2021) · BA English for Professionals, Universiti Sains Malaysia (2012 — 2015).</p>
+      <p><strong class="text-paper">Status:</strong> Engineer visa valid until 1 April 2031.</p>
+    </div>
   </section>
 
   <section class="border-t border-line-soft py-16">
@@ -105,12 +92,8 @@ const stack = [
     <h2 class="font-display text-3xl font-semibold tracking-tight">Contact</h2>
     <div class="rule mt-4 w-24"></div>
     <ul class="mt-8 space-y-3 text-lg">
-      <li><a class="font-medium text-accent underline-offset-4 hover:underline" href="https://github.com/kennghuser">GitHub — @kennghuser</a></li>
-      <li><a class="font-medium text-accent underline-offset-4 hover:underline" href="https://youtube.com/@kanjidaily">YouTube — Kanji Daily</a></li>
-      {/* TODO(kenn): replace these placeholders with your real LinkedIn URL and public email. */}
-      <li class="text-faint">LinkedIn — <span class="italic">link coming soon</span></li>
-      <li class="text-faint">Email — <span class="italic">address coming soon</span></li>
-      {/* TODO(kenn): add CV PDF link once the updated CV is ready. */}
+      <li><a class="font-medium text-accent underline-offset-4 hover:underline" href="https://www.linkedin.com/in/kennvungan">LinkedIn</a></li>
+      {/* TODO(kenn): CV PDF is binary and cannot be pushed via the GitHub connector — upload FullStackCV.pdf to public/ via GitHub web UI, then link it here. */}
     </ul>
   </section>
 </Base>
