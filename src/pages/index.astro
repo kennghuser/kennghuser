@@ -72,7 +72,21 @@ const stack = [
     <div class="rule mt-4 w-24"></div>
     <ul class="mt-8 space-y-3 text-lg">
       <li><a class="font-medium text-accent underline-offset-4 hover:underline" href="https://www.linkedin.com/in/kennvungan">LinkedIn</a></li>
-      <li><a class="font-medium text-accent underline-offset-4 hover:underline" href="/Kenn_Vun_Gan_CV.pdf">Download CV (PDF)</a></li>
+      <li><a class="font-medium text-accent underline-offset-4 hover:underline" href="/api/download-cv" data-cv-download>Download CV (PDF)</a></li>
     </ul>
   </section>
+<script>
+  document.querySelectorAll('[data-cv-download]').forEach((link) => {
+    link.addEventListener('click', async (event) => {
+      event.preventDefault();
+      try {
+        await fetch('/api/cv-token', { credentials: 'same-origin' });
+      } catch {
+        // If the token request fails, navigate anyway — the endpoint will
+        // respond with an explanation instead of the PDF.
+      }
+      window.location.href = '/api/download-cv';
+    });
+  });
+</script>
 </Base>
