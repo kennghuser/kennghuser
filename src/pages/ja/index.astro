@@ -1,0 +1,92 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const stack = [
+  { layer: '言語', items: 'TypeScript, JavaScript, HTML5, CSS3, Python, SQL' },
+  { layer: 'フロントエンド', items: 'React, Vite, Tailwind CSS, Ant Design, Material UI, AG Grid, Storybook, OpenFin' },
+  { layer: 'バックエンド・API', items: 'Node.js, Express.js, REST API, WebSocket, OpenAPI, ミドルウェア開発' },
+  { layer: 'テスト・データ・ツール', items: 'Jest, Playwright, PostgreSQL, Git, GitHub Actions, ESLint' },
+  { layer: 'インフラ', items: 'Docker, Kubernetes, Helm' },
+  { layer: 'AI', items: 'Claude Code, GitHub Copilot, Claude、Ollama（Qwen）によるローカルLLMホスティング' },
+];
+---
+
+<Base
+  lang="ja"
+  title="Kenn Vun Gan — 東京のフルスタック開発者"
+  description="東京を拠点とするフルスタック開発者。Japannextで5年以上、金融分野のミッションクリティカルなアプリケーション開発に従事。"
+>
+  <section class="pb-20 pt-16 sm:pt-24">
+    <p class="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-fog">
+      <span class="h-1.5 w-1.5 rounded-full bg-accent"></span> 東京
+    </p>
+    <h1 class="mt-8 font-display text-5xl font-bold leading-[1.04] tracking-tight sm:text-7xl">
+      <span class="text-gradient">フルスタック</span><br />開発者。
+    </h1>
+    <p class="mt-7 max-w-xl text-lg leading-relaxed text-fog">
+      Kennと申します。Japannextで5年以上、金融分野のミッションクリティカルなアプリケーションを開発してきたフルスタック開発者です。React、TypeScript、フロントエンドアーキテクチャ、ミドルウェア、リアルタイムシステム、OpenAPIによるスキーマ駆動開発、自動テストを専門としています。AI支援開発と、OllamaによるローカルホストLLMも活用しています。
+    </p>
+    <div class="mt-10 flex flex-wrap gap-3">
+      <a href="#experience" class="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-ink shadow-[0_8px_30px_rgba(232,179,75,0.25)] transition hover:brightness-110">経歴を見る</a>
+      <a href="#contact" class="rounded-full border border-line bg-panel px-6 py-3 text-sm font-semibold transition-colors hover:border-fog">お問い合わせ</a>
+    </div>
+  </section>
+
+  <section id="experience" class="scroll-mt-24 border-t border-line-soft py-16">
+    <h2 class="font-display text-3xl font-semibold tracking-tight">経歴</h2>
+    <div class="rule mt-4 w-24"></div>
+    <div class="mt-10 grid gap-5">
+      <a href="/ja/work/japannext" class="group relative overflow-hidden rounded-3xl border border-line bg-panel p-7 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:bg-panel-2 hover:shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:p-8">
+        <div class="flex flex-wrap items-baseline justify-between gap-3">
+          <span class="text-xs font-medium uppercase tracking-[0.14em] text-faint">2021年10月 — 現在 · 東京</span>
+        </div>
+        <h3 class="mt-4 font-display text-2xl font-semibold tracking-tight transition-colors group-hover:text-accent sm:text-[1.7rem]">フルスタック開発者 — Japannext Co., Ltd.</h3>
+        <p class="mt-3 max-w-2xl leading-relaxed text-fog">外部の証券会社 約30社と、約30名の運用チームが利用する、金融分野のミッションクリティカルなアプリケーション。フロントエンドアーキテクチャ、ミドルウェア、リアルタイムシステム、自動テストを担当。</p>
+        <span class="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100">詳しく見る <span aria-hidden="true">→</span></span>
+      </a>
+      <div class="rounded-3xl border border-line bg-panel p-7 sm:p-8">
+        <span class="text-xs font-medium uppercase tracking-[0.14em] text-faint">2017年6月 — 2021年3月 · 東京</span>
+        <h3 class="mt-4 font-display text-2xl font-semibold tracking-tight">アカウントマネージャー — Bespoke Inc.</h3>
+        <p class="mt-3 max-w-2xl leading-relaxed text-fog">APACおよび米国のクロスファンクショナルチームを調整し、チャットボットプロジェクトを推進。AWS QuickSightでチャットボットの対話データを分析し、エンジニアリング・デザインチームとともにユーザーフィードバックを改善につなげました。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="scroll-mt-24 border-t border-line-soft py-16">
+    <h2 class="font-display text-3xl font-semibold tracking-tight">プロフィール</h2>
+    <div class="rule mt-4 w-24"></div>
+    <p class="mt-8 max-w-2xl text-lg leading-relaxed text-fog">
+      Japannext（2021年10月入社）で5年以上、金融分野のミッションクリティカルなアプリケーションを開発するフルスタック開発者。AI支援開発（Claude Code、GitHub Copilot）と、OllamaによるローカルホストLLMの活用経験があります。
+    </p>
+    <div class="mt-10 max-w-2xl space-y-4 leading-relaxed text-fog">
+      <p><strong class="text-paper">Japannext以前：</strong> Bespoke Inc.（東京）アカウントマネージャー（2017年6月 — 2021年3月）。APACおよび米国のチームを調整し、チャットボットプロジェクトを担当。AWS QuickSightによる対話データ分析も行いました。</p>
+      <p><strong class="text-paper">実績：</strong> Tencent Cloud Hackathon 3位入賞（2025年9月）— 少人数チームでブラウザゲームを開発（React、Vite）。</p>
+      <p><strong class="text-paper">学歴：</strong> Le Wagon Tokyo ウェブ開発コース（2021年）· マレーシア科学大学（Universiti Sains Malaysia）文学士、英語プロフェッショナル専攻（2012年 — 2015年）。</p>
+      <p><strong class="text-paper">在留資格：</strong> 技術・人文知識・国際業務ビザは2031年4月1日まで有効。</p>
+    </div>
+  </section>
+
+  <section class="border-t border-line-soft py-16">
+    <h2 class="font-display text-3xl font-semibold tracking-tight">技術スタック</h2>
+    <div class="rule mt-4 w-24"></div>
+    <dl class="mt-10 overflow-hidden rounded-3xl border border-line">
+      {stack.map((row, i) => (
+        <div class={`grid gap-1.5 bg-panel px-7 py-5 sm:grid-cols-[180px_1fr] sm:gap-6 ${i !== 0 ? 'border-t border-line-soft' : ''}`}>
+          <dt class="font-display font-semibold">{row.layer}</dt>
+          <dd class="leading-relaxed text-fog">{row.items}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="mt-8 text-sm leading-relaxed text-faint">
+      このサイトについて：Astro + MDXコンテンツコレクションを採用。コンテンツサイトに適したツールを選び、JavaScriptはデフォルトで約0KBです。Next.jsからの移行は、意図的な技術選定によるものです。
+    </p>
+  </section>
+
+  <section id="contact" class="border-t border-line-soft py-16">
+    <h2 class="font-display text-3xl font-semibold tracking-tight">お問い合わせ</h2>
+    <div class="rule mt-4 w-24"></div>
+    <ul class="mt-8 space-y-3 text-lg">
+      <li><a class="font-medium text-accent underline-offset-4 hover:underline" href="https://www.linkedin.com/in/kennvungan">LinkedIn</a></li>
+    </ul>
+  </section>
+</Base>
