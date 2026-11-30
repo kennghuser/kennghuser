@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Analytics from '@vercel/analytics/astro';
 
 interface Props {
   title: string;
@@ -43,7 +44,6 @@ const t = lang === 'ja'
         </a>
         <nav class="flex items-center gap-7 text-sm text-fog">
           <a class="transition-colors hover:text-paper" href={`${prefix}/#experience`}>{t.experience}</a>
-          <a class="transition-colors hover:text-paper" href={`${prefix}/#about`}>{t.about}</a>
           <span class="flex items-center gap-2 text-xs font-medium">
             <a href={enPath} class={lang === 'en' ? 'text-accent' : 'transition-colors hover:text-paper'}>EN</a>
             <span class="text-faint" aria-hidden="true">|</span>
@@ -62,5 +62,6 @@ const t = lang === 'ja'
         <span>{t.builtWith}</span>
       </div>
     </footer>
+    <Analytics />
   </body>
 </html>
