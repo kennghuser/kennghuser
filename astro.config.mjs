@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
+import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.new/config
@@ -14,7 +15,15 @@ export default defineConfig({
       prefixDefaultLocale: false,
     },
   },
-  integrations: [mdx()],
+  integrations: [
+    mdx(),
+    sitemap({
+      i18n: {
+        defaultLocale: 'en',
+        locales: { en: 'en', ja: 'ja' },
+      },
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },
