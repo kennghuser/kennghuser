@@ -1,6 +1,13 @@
 ---
 import '../styles/global.css';
 import Analytics from '@vercel/analytics/astro';
+import SpeedInsights from '@vercel/speed-insights/astro';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/600.css';
+import '@fontsource/space-grotesk/700.css';
 
 interface Props {
   title: string;
@@ -13,6 +20,8 @@ const prefix = lang === 'ja' ? '/ja' : '';
 const pathname = Astro.url.pathname;
 const enPath = lang === 'ja' ? pathname.replace(/^\/ja/, '') || '/' : pathname;
 const jaPath = lang === 'ja' ? pathname : `/ja${pathname}`;
+const canonical = new URL(pathname, Astro.site);
+const ogImage = new URL('/og.png', Astro.site);
 const t = lang === 'ja'
   ? { experience: '経歴', about: 'プロフィール', contact: 'お問い合わせ', location: '東京', builtWith: 'Astroで構築 · Vercelにデプロイ' }
   : { experience: 'Experience', about: 'About', contact: 'Contact', location: 'Tokyo, Japan', builtWith: 'Built with Astro · Deployed on Vercel' };
@@ -24,13 +33,17 @@ const t = lang === 'ja'
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
     <link rel="alternate" hreflang="en" href={new URL(enPath, Astro.site)} />
     <link rel="alternate" hreflang="ja" href={new URL(jaPath, Astro.site)} />
     <link rel="alternate" hreflang="x-default" href={new URL(enPath, Astro.site)} />
@@ -63,5 +76,6 @@ const t = lang === 'ja'
       </div>
     </footer>
     <Analytics />
+    <SpeedInsights />
   </body>
 </html>
