@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
-  const work = await getCollection('work');
+  const work = await getCollection('work', ({ id }) => !id.startsWith('ja/'));
   return work.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 
@@ -13,8 +13,8 @@ const { Content } = await render(entry);
 
 <Base title={`${entry.data.title} — Kenn`} description={entry.data.summary}>
   <article class="pb-20 pt-12">
-    <a href="/#work" class="inline-flex items-center gap-1.5 text-sm font-medium text-fog transition-colors hover:text-accent">
-      <span aria-hidden="true">←</span> All work
+    <a href="/#experience" class="inline-flex items-center gap-1.5 text-sm font-medium text-fog transition-colors hover:text-accent">
+      <span aria-hidden="true">←</span> All experience
     </a>
     <h1 class="mt-8 font-display text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">{entry.data.title}</h1>
     <p class="mt-4 text-sm font-medium uppercase tracking-[0.14em] text-faint">{entry.data.role} · {entry.data.period}</p>
