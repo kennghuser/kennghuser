@@ -4,13 +4,21 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
+  lang?: 'en' | 'ja';
 }
-const { title, description } = Astro.props;
+const { title, description, lang = 'en' } = Astro.props;
 const year = new Date().getFullYear();
+const prefix = lang === 'ja' ? '/ja' : '';
+const pathname = Astro.url.pathname;
+const enPath = lang === 'ja' ? pathname.replace(/^\/ja/, '') || '/' : pathname;
+const jaPath = lang === 'ja' ? pathname : `/ja${pathname}`;
+const t = lang === 'ja'
+  ? { experience: '経歴', about: 'プロフィール', contact: 'お問い合わせ', location: '東京', builtWith: 'Astroで構築 · Vercelにデプロイ' }
+  : { experience: 'Experience', about: 'About', contact: 'Contact', location: 'Tokyo, Japan', builtWith: 'Built with Astro · Deployed on Vercel' };
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -22,18 +30,26 @@ const year = new Date().getFullYear();
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="alternate" hreflang="en" href={new URL(enPath, Astro.site)} />
+    <link rel="alternate" hreflang="ja" href={new URL(jaPath, Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(enPath, Astro.site)} />
     <title>{title}</title>
   </head>
   <body class="glow">
     <header class="sticky top-0 z-40 border-b border-line-soft/70 bg-ink/75 backdrop-blur-xl">
       <div class="mx-auto flex w-full max-w-4xl items-center justify-between px-6 py-4">
-        <a href="/" class="font-display text-base font-bold tracking-tight">
-          KENN<span class="text-accent">.</span><span class="ml-2 hidden text-xs font-medium uppercase tracking-[0.18em] text-faint sm:inline">Tokyo</span>
+        <a href={prefix ? `${prefix}/` : '/'} class="font-display text-base font-bold tracking-tight">
+          KENN<span class="text-accent">.</span><span class="ml-2 hidden text-xs font-medium uppercase tracking-[0.18em] text-faint sm:inline">{lang === 'ja' ? '東京' : 'Tokyo'}</span>
         </a>
         <nav class="flex items-center gap-7 text-sm text-fog">
-          <a class="transition-colors hover:text-paper" href="/#experience">Experience</a>
-          <a class="transition-colors hover:text-paper" href="/#about">About</a>
-          <a class="rounded-full border border-line px-4 py-1.5 font-medium text-paper transition-colors hover:border-accent hover:text-accent" href="/#contact">Contact</a>
+          <a class="transition-colors hover:text-paper" href={`${prefix}/#experience`}>{t.experience}</a>
+          <a class="transition-colors hover:text-paper" href={`${prefix}/#about`}>{t.about}</a>
+          <span class="flex items-center gap-2 text-xs font-medium">
+            <a href={enPath} class={lang === 'en' ? 'text-accent' : 'transition-colors hover:text-paper'}>EN</a>
+            <span class="text-faint" aria-hidden="true">|</span>
+            <a href={jaPath} class={lang === 'ja' ? 'text-accent' : 'transition-colors hover:text-paper'}>日本語</a>
+          </span>
+          <a class="rounded-full border border-line px-4 py-1.5 font-medium text-paper transition-colors hover:border-accent hover:text-accent" href={`${prefix}/#contact`}>{t.contact}</a>
         </nav>
       </div>
     </header>
@@ -42,8 +58,8 @@ const year = new Date().getFullYear();
     </main>
     <footer class="border-t border-line-soft">
       <div class="mx-auto flex w-full max-w-4xl flex-wrap items-center justify-between gap-3 px-6 py-10 text-xs text-faint">
-        <span>© {year} Kenn — Tokyo, Japan</span>
-        <span>Built with Astro · Deployed on Vercel</span>
+        <span>© {year} Kenn — {t.location}</span>
+        <span>{t.builtWith}</span>
       </div>
     </footer>
   </body>
