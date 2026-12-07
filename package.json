@@ -12,7 +12,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
-    "typescript": "^5.9.3"
+    "typescript": "^6.0.3"
   },
   "name": "kennghuser-portfolio",
   "private": true,
