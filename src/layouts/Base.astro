@@ -22,6 +22,17 @@ const enPath = lang === 'ja' ? pathname.replace(/^\/ja/, '') || '/' : pathname;
 const jaPath = lang === 'ja' ? pathname : `/ja${pathname}`;
 const canonical = new URL(pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Kenn Vun Gan',
+  jobTitle: 'Full-Stack Developer',
+  url: 'https://kennghuser.vercel.app',
+  sameAs: ['https://www.linkedin.com/in/kennvungan'],
+  worksFor: { '@type': 'Organization', name: 'Japannext Co., Ltd.' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Tokyo', addressCountry: 'JP' },
+  knowsAbout: ['React', 'TypeScript', 'Front-end architecture', 'Middleware', 'Real-time systems', 'OpenAPI', 'Automated testing', 'Docker', 'Kubernetes'],
+};
 const t = lang === 'ja'
   ? { experience: '経歴', about: 'プロフィール', contact: 'お問い合わせ', location: '東京', builtWith: 'Astroで構築 · Vercelにデプロイ' }
   : { experience: 'Experience', about: 'About', contact: 'Contact', location: 'Tokyo, Japan', builtWith: 'Built with Astro · Deployed on Vercel' };
@@ -47,6 +58,7 @@ const t = lang === 'ja'
     <link rel="alternate" hreflang="en" href={new URL(enPath, Astro.site)} />
     <link rel="alternate" hreflang="ja" href={new URL(jaPath, Astro.site)} />
     <link rel="alternate" hreflang="x-default" href={new URL(enPath, Astro.site)} />
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
     <title>{title}</title>
   </head>
   <body class="glow">

@@ -7,17 +7,17 @@ const stack = [
   { layer: 'Back-end & APIs', items: 'Node.js, Express.js, REST APIs, WebSockets, OpenAPI, middleware development' },
   { layer: 'Testing, data & tools', items: 'Jest, Playwright, PostgreSQL, Git, GitHub Actions, ESLint' },
   { layer: 'Infrastructure', items: 'Docker, Kubernetes, Helm' },
-  { layer: 'AI', items: 'Claude Code, GitHub Copilot, Claude; local LLM hosting via Ollama (Qwen)' },
+  { layer: 'AI', items: 'Claude Code, GitHub Copilot; Claude; local LLM hosting via Ollama (Qwen)' },
 ];
 ---
 
 <Base
   title="Kenn Vun Gan — Full-Stack Developer in Tokyo"
-  description="Full-stack developer in Tokyo with 5+ years at Japannext building business-critical financial applications."
+  description="Full-stack developer in Tokyo with 5+ years at Japannext building business-critical financial applications. Engineer visa valid until 1 April 2031."
 >
   <section class="pb-20 pt-16 sm:pt-24">
     <p class="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-fog">
-      <span class="h-1.5 w-1.5 rounded-full bg-accent"></span> Tokyo, Japan
+      <span class="h-1.5 w-1.5 rounded-full bg-accent"></span> Tokyo, Japan · Engineer visa valid until 1 April 2031
     </p>
     <h1 class="mt-8 font-display text-5xl font-bold leading-[1.04] tracking-tight sm:text-7xl">
       <span class="text-gradient">Full-Stack</span><br />Developer.
@@ -26,12 +26,35 @@ const stack = [
       I'm Kenn, a full-stack developer with 5+ years at Japannext building business-critical
       financial applications. I specialise in React, TypeScript, front-end architecture and
       middleware, real-time systems, OpenAPI schema-driven development and automated testing —
-      and I build with AI-assisted development and locally hosted LLMs via Ollama.
+      and I build with AI-assisted development (Claude Code, GitHub Copilot) and locally hosted LLMs via Ollama.
     </p>
     <div class="mt-10 flex flex-wrap gap-3">
       <a href="#experience" class="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-ink shadow-[0_8px_30px_rgba(232,179,75,0.25)] transition hover:brightness-110">View work</a>
       <a href="#contact" class="rounded-full border border-line bg-panel px-6 py-3 text-sm font-semibold transition-colors hover:border-fog">Contact</a>
+      <a href="/api/download-cv" data-cv-download class="rounded-full border border-accent/60 px-6 py-3 text-sm font-semibold text-accent transition-colors hover:bg-accent hover:text-ink">Download CV (PDF)</a>
     </div>
+    <dl class="mt-14 grid grid-cols-2 gap-6 sm:grid-cols-4">
+      <div>
+        <dt class="sr-only">Years at Japannext</dt>
+        <dd class="font-display text-3xl font-bold tracking-tight">5+</dd>
+        <dd class="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-faint">Years at Japannext</dd>
+      </div>
+      <div>
+        <dt class="sr-only">External broker companies</dt>
+        <dd class="font-display text-3xl font-bold tracking-tight">~30</dd>
+        <dd class="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-faint">Broker companies served</dd>
+      </div>
+      <div>
+        <dt class="sr-only">Operations team members</dt>
+        <dd class="font-display text-3xl font-bold tracking-tight">~30</dd>
+        <dd class="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-faint">Member ops team supported</dd>
+      </div>
+      <div>
+        <dt class="sr-only">Automated test coverage</dt>
+        <dd class="font-display text-3xl font-bold tracking-tight">90%+</dd>
+        <dd class="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-faint">Test coverage</dd>
+      </div>
+    </dl>
   </section>
 
   <section id="experience" class="scroll-mt-24 border-t border-line-soft py-16">
@@ -50,6 +73,18 @@ const stack = [
         <span class="text-xs font-medium uppercase tracking-[0.14em] text-faint">Jun 2017 — Mar 2021 · Tokyo, Japan</span>
         <h3 class="mt-4 font-display text-2xl font-semibold tracking-tight">Account Manager — Bespoke Inc.</h3>
         <p class="mt-3 max-w-2xl leading-relaxed text-fog">Coordinated cross-functional teams across APAC and the United States to deliver chatbot projects. Analysed chatbot interaction data with AWS QuickSight and turned user feedback into chatbot improvements with engineering and design teams.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-line-soft py-16">
+    <h2 class="font-display text-3xl font-semibold tracking-tight">Achievements</h2>
+    <div class="rule mt-4 w-24"></div>
+    <div class="mt-10 grid gap-5">
+      <div class="rounded-3xl border border-line bg-panel p-7 sm:p-8">
+        <span class="text-xs font-medium uppercase tracking-[0.14em] text-faint">Sep 2025</span>
+        <h3 class="mt-4 font-display text-2xl font-semibold tracking-tight">2nd Runner-up, Tencent Cloud Hackathon</h3>
+        <p class="mt-3 max-w-2xl leading-relaxed text-fog">Built a browser-based game in a small team (React, Vite) — gameplay mechanics, state management, real-time feedback — delivered within the hackathon timeframe.</p>
       </div>
     </div>
   </section>
